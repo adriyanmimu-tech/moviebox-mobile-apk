@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #111216;
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.rank-stroke {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+  color: rgba(17, 18, 22, 0.55);
+  font-family: "Outfit", system-ui, sans-serif;
+  font-weight: 800;
+}

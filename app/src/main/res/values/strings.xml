@@ -1,0 +1,114 @@
+<resources>
+    <string name="app_name">MovieBox</string>
+    <string name="app_tagline">Cinema Streaming &amp; Offline Vault</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_reels">Premium</string>
+    <string name="nav_downloads">Downloads</string>
+    <string name="nav_me">Me</string>
+
+    <!-- Home -->
+    <string name="home_tab_all">Trending</string>
+    <string name="home_tab_movies">Movie</string>
+    <string name="home_tab_series">TV</string>
+    <string name="home_tab_anime">Anime</string>
+    <string name="home_tab_dramas">ShortTV</string>
+    <string name="home_tab_adult">18+</string>
+    <string name="home_tab_natok">Natok</string>
+    <string name="home_tab_music">Music</string>
+    <string name="home_tab_sports">Football</string>
+    <string name="home_tab_upcoming">Upcoming</string>
+    <string name="search_placeholder">Search movies, series, anime, drama…</string>
+    <string name="search_action">Search</string>
+    <string name="see_all">All</string>
+    <string name="continue_watching">Continue Watching</string>
+    <string name="live_sports">Football Live</string>
+    <string name="trending_movies">Movie Rankings</string>
+    <string name="trending_series">Series Rankings</string>
+    <string name="browse_genres">Categories</string>
+    <string name="fresh_24h">Trending Now</string>
+    <string name="coming_soon">Coming Soon</string>
+    <string name="most_popular">Most Popular</string>
+    <string name="play_now">Play</string>
+    <string name="watch_now">Watch Now</string>
+    <string name="my_list">Add to list</string>
+    <string name="in_my_list">In List</string>
+    <string name="notify_me">Notify</string>
+    <string name="reminded">Reminded</string>
+    <string name="share">Share</string>
+    <string name="retry">Retry</string>
+    <string name="source_all">All</string>
+    <string name="source_s1">Srv 1</string>
+    <string name="source_s2">Srv 2</string>
+
+    <!-- Explore -->
+    <string name="explore_recent_searches">Recent Searches</string>
+    <string name="explore_hot_searches">🔥 Everyone is searching</string>
+    <string name="explore_top_charts">Top Charts</string>
+    <string name="explore_filters">Filters</string>
+    <string name="explore_load_more">Load More Titles</string>
+    <string name="explore_no_results">No matching titles found</string>
+    <string name="explore_no_results_sub">Try another keyword or clear active filters.</string>
+
+    <!-- Shorts -->
+    <string name="shorts_latest">Latest</string>
+    <string name="shorts_hottest">Hottest</string>
+    <string name="shorts_all">All</string>
+    <string name="shorts_popular">Most Trending</string>
+    <string name="shorts_watch_full">Watch</string>
+    <string name="shorts_empty_title">No Shorts Available</string>
+    <string name="shorts_empty_sub">Vertical trailers and short dramas will appear here.</string>
+
+    <!-- Downloads / Offline Vault -->
+    <string name="vault_title">Downloads</string>
+    <string name="vault_free_storage">%1$s available</string>
+    <string name="vault_clear_all">Clear All</string>
+    <string name="vault_browse">Browse</string>
+    <string name="vault_filter_all">All (%1$d)</string>
+    <string name="vault_filter_ready">Ready (%1$d)</string>
+    <string name="vault_filter_active">Active (%1$d)</string>
+    <string name="vault_empty_title">Your downloads will show up here</string>
+    <string name="vault_empty_sub">Save movies &amp; episodes in HD to watch offline anytime.</string>
+    <string name="vault_discover_cta">Find more free sources</string>
+    <string name="vault_recommended">For You</string>
+
+    <!-- Profile / Library -->
+    <string name="library_header_title">MovieBox</string>
+    <string name="library_local_badge">Local Vault • Free HD</string>
+    <string name="me_watched">Watched</string>
+    <string name="me_watch_history">Watch History</string>
+    <string name="me_reminders">Reminders</string>
+    <string name="me_offline_downloads">Offline Downloads</string>
+    <string name="me_settings">Settings</string>
+    <string name="me_safe_mode">Family-Safe Mode</string>
+    <string name="me_adult_category">18+ Adult Category</string>
+    <string name="me_adult_category_on">Visible in Home tabs • Turn OFF for kids</string>
+    <string name="me_adult_category_off">Hidden • Kids-Safe Mode active</string>
+    <string name="me_share_app">Share %1$s</string>
+
+    <!-- Detail & Player -->
+    <string name="detail_episodes">Resources</string>
+    <string name="detail_related">For you</string>
+    <string name="detail_comments">Comments</string>
+    <string name="detail_download">Download</string>
+    <string name="detail_quality">Quality</string>
+    <string name="detail_audio">Audio</string>
+    <string name="detail_subtitles">Subtitles</string>
+
+    <!-- Remote & Owner -->
+    <string name="api_key_missing_title">Connection Problem</string>
+    <string name="api_key_missing_body">Unable to connect to the server right now. Check your internet connection and tap Retry.</string>
+    <string name="update_now">Update Now</string>
+    <string name="update_later">Later</string>
+    <string name="maintenance_check_again">Check Again</string>
+    <string name="maintenance_watch_offline">Watch Offline Downloads</string>
+    <string name="secret_control_title">Quick Control</string>
+    <string name="secret_control_subtitle">Owner Tools &amp; Remote Config</string>
+    <string name="sync_remote_config">Sync Config</string>
+    <string name="ping_engine">Test Engine</string>
+    <string name="check_for_updates">Check for Updates</string>
+    <string name="checking_updates">Checking…</string>
+    <string name="update_badge_new">UPDATE</string>
+</resources>

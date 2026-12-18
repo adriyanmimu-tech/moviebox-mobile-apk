@@ -1,0 +1,70 @@
+name: Clean Old Workflow Runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep_latest:
+        description: 'Number of latest runs to keep per workflow (0 = delete all old runs)'
+        required: true
+        default: '3'
+        type: string
+
+permissions:
+  actions: write
+
+jobs:
+  cleanup:
+    name: Delete Old Workflow Runs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old completed workflow runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CURRENT_RUN_ID: ${{ github.run_id }}
+          KEEP_LATEST: ${{ inputs.keep_latest }}
+        run: |
+          set -euo pipefail
+
+          if ! [[ "$KEEP_LATEST" =~ ^[0-9]+$ ]]; then
+            echo "Invalid keep_latest value: $KEEP_LATEST (using 3)"
+            KEEP_LATEST=3
+          fi
+
+          echo "Fetching workflow runs for $REPO (keeping latest $KEEP_LATEST completed runs per workflow)..."
+
+          # Fetch all workflow runs across all pages and select completed runs beyond keep_latest per workflow
+          RUN_IDS=$(gh api --paginate "/repos/${REPO}/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | {id, workflow_id, status, created_at}' \
+            | jq -s --argjson keep "$KEEP_LATEST" --argjson current "$CURRENT_RUN_ID" '
+              map(select(.id != $current and .status == "completed"))
+              | group_by(.workflow_id)
+              | map(sort_by(.created_at) | reverse | .[$keep:])
+              | flatten
+              | .[].id
+            ')
+
+          DELETED=0
+          FAILED=0
+
+          if [ -z "$RUN_IDS" ]; then
+            echo "No old completed workflow runs to delete."
+          else
+            for RUN_ID in $RUN_IDS; do
+              if gh api -X DELETE "/repos/${REPO}/actions/runs/${RUN_ID}" >/dev/null 2>&1; then
+                DELETED=$((DELETED + 1))
+              else
+                FAILED=$((FAILED + 1))
+              fi
+            done
+          fi
+
+          echo "Cleanup complete: deleted=$DELETED, failed=$FAILED"
+          {
+            echo "### Workflow Cleanup Summary"
+            echo "- **Deleted old runs:** \`${DELETED}\`"
+            echo "- **Kept latest per workflow:** \`${KEEP_LATEST}\`"
+            if [ "$FAILED" -gt 0 ]; then
+              echo "- **Skipped/Failed:** \`${FAILED}\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

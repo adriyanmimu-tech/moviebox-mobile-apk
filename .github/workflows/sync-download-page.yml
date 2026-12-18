@@ -1,0 +1,108 @@
+name: Sync Download Page to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "docs/**"
+      - ".github/workflows/sync-download-page.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-download-page
+  cancel-in-progress: true
+
+jobs:
+  sync-pages:
+    name: Sync index.html & Screenshots
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync download page & screenshots to CineNova-Releases
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN || github.token }}
+          RELEASE_REPO: adriyanmimu-tech/CineNova-Releases
+        run: |
+          python3 - << 'PY'
+          import base64, hashlib, json, os, sys, urllib.error, urllib.request
+
+          token = os.environ.get("GH_TOKEN", "")
+          repo = os.environ["RELEASE_REPO"]
+          if not token:
+              print("ERROR: GH_TOKEN / RELEASE_REPO_TOKEN is missing.")
+              sys.exit(1)
+
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "CineNova-Pages-Sync",
+              "Content-Type": "application/json",
+          }
+
+          def git_blob_sha(data: bytes) -> str:
+              header = f"blob {len(data)}\0".encode("utf-8")
+              return hashlib.sha1(header + data).hexdigest()
+
+          def sync_file(local_path: str, remote_path: str, commit_msg: str):
+              if not os.path.isfile(local_path):
+                  print(f"Skipping missing local file: {local_path}")
+                  return
+              with open(local_path, "rb") as fh:
+                  local_bytes = fh.read()
+              local_sha = git_blob_sha(local_bytes)
+              file_url = f"https://api.github.com/repos/{repo}/contents/{remote_path}"
+
+              existing_sha = None
+              try:
+                  req = urllib.request.Request(file_url, headers=headers)
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      meta = json.loads(r.read().decode("utf-8"))
+                      existing_sha = meta.get("sha")
+              except urllib.error.HTTPError as he:
+                  if he.code != 404:
+                      raise
+
+              if existing_sha == local_sha:
+                  print(f"Up to date: {remote_path}")
+                  return
+
+              body = {
+                  "message": commit_msg,
+                  "content": base64.b64encode(local_bytes).decode("ascii"),
+                  "branch": "main",
+              }
+              if existing_sha:
+                  body["sha"] = existing_sha
+
+              put_req = urllib.request.Request(
+                  file_url,
+                  data=json.dumps(body).encode("utf-8"),
+                  headers=headers,
+                  method="PUT",
+              )
+              with urllib.request.urlopen(put_req, timeout=30) as r:
+                  print(f"Synced {remote_path} (HTTP {r.status})")
+
+          # 1. Sync screenshots first so index.html loads them immediately
+          shots_dir = "docs/screenshots"
+          if os.path.isdir(shots_dir):
+              for fname in sorted(os.listdir(shots_dir)):
+                  fpath = os.path.join(shots_dir, fname)
+                  if os.path.isfile(fpath) and not fname.startswith("."):
+                      sync_file(fpath, f"screenshots/{fname}", f"Update app screenshot {fname}")
+
+          # 2. Sync download-page.html -> index.html
+          sync_file(
+              "docs/download-page.html",
+              "index.html",
+              "Update CineNova download page with edited screenshots & full features",
+          )
+          PY

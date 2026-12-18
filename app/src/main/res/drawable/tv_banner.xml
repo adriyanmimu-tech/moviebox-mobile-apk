@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Apple TV+ / Netflix Matte OLED Cinema Backdrop -->
+    <path android:pathData="M0,0 H320 V180 H0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="320"
+                android:endY="180"
+                android:type="linear">
+                <item android:color="#FF09090B" android:offset="0.0" />
+                <item android:color="#FF141418" android:offset="0.55" />
+                <item android:color="#FF1E0B0E" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Cinema Red Top Accent Hairline -->
+    <path
+        android:fillColor="#FFE50914"
+        android:pathData="M0,0 H320 V4 H0 Z" />
+
+    <!-- Centered Circular Emblem Plate -->
+    <path
+        android:pathData="M160,34 A56,56 0 1,1 159.99,34 Z"
+        android:fillColor="#FF111114"
+        android:strokeWidth="2"
+        android:strokeColor="#2AFFFFFF" />
+
+    <!-- Architectural Cinema 'N' Mark (scaled for 320x180 TV Banner) -->
+    <path android:pathData="M133,122 C133,124.5 135,126.5 137.5,126.5 L145.5,126.5 C148,126.5 150,124.5 150,122 L150,82 L133,59 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="133"
+                android:startY="58"
+                android:endX="150"
+                android:endY="126.5"
+                android:type="linear">
+                <item android:color="#FFB80710" android:offset="0.0" />
+                <item android:color="#FF8C040B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M170,59 C170,56.5 172,54.5 174.5,54.5 L182.5,54.5 C185,54.5 187,56.5 187,59 L187,122 L170,99 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="170"
+                android:startY="54.5"
+                android:endX="187"
+                android:endY="123"
+                android:type="linear">
+                <item android:color="#FFB80710" android:offset="0.0" />
+                <item android:color="#FF8C040B" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M133,59 C133,56.5 135,54.5 137.5,54.5 L146.5,54.5 C148.5,54.5 150.5,55.5 151.5,57.2 L187,122 C187,124.5 185,126.5 182.5,126.5 L173.5,126.5 C171.5,126.5 169.5,125.5 168.5,123.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="134"
+                android:startY="54.5"
+                android:endX="186"
+                android:endY="126.5"
+                android:type="linear">
+                <item android:color="#FFFF2A35" android:offset="0.0" />
+                <item android:color="#FFE50914" android:offset="0.55" />
+                <item android:color="#FFC20710" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Pure White Center Play Micro-Triangle -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.96"
+        android:pathData="M158.2,86 L166.5,90.5 L158.2,95 Z" />
+</vector>

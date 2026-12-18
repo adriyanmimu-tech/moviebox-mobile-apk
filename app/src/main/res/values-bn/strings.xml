@@ -1,0 +1,110 @@
+<resources>
+    <string name="app_name">MovieBox</string>
+    <string name="app_tagline">সিনেমা স্ট্রিমিং ও অফলাইন ভল্ট</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">হোম</string>
+    <string name="nav_explore">এক্সপ্লোর</string>
+    <string name="nav_reels">শর্টস</string>
+    <string name="nav_downloads">ভল্ট</string>
+    <string name="nav_me">প্রোফাইল</string>
+
+    <!-- Home -->
+    <string name="home_tab_all">ট্রেন্ডিং</string>
+    <string name="home_tab_movies">মুভি</string>
+    <string name="home_tab_series">সিরিজ</string>
+    <string name="home_tab_anime">অ্যানিমে</string>
+    <string name="home_tab_dramas">ড্রামা</string>
+    <string name="home_tab_natok">নাটক</string>
+    <string name="home_tab_music">গান</string>
+    <string name="home_tab_sports">লাইভ স্পোর্টস</string>
+    <string name="home_tab_upcoming">আসছে</string>
+    <string name="search_placeholder">মুভি, সিরিজ, অ্যানিমে, ড্রামা খুঁজুন…</string>
+    <string name="search_action">খুঁজুন</string>
+    <string name="see_all">সব দেখুন</string>
+    <string name="continue_watching">আবার দেখুন</string>
+    <string name="live_sports">লাইভ স্পোর্টস</string>
+    <string name="trending_movies">জনপ্রিয় মুভি</string>
+    <string name="trending_series">জনপ্রিয় সিরিজ</string>
+    <string name="browse_genres">জনরা ও মুড</string>
+    <string name="fresh_24h">গত ২৪ ঘণ্টার নতুন</string>
+    <string name="coming_soon">শীঘ্রই আসছে</string>
+    <string name="most_popular">সবচেয়ে জনপ্রিয়</string>
+    <string name="play_now">এখনই দেখুন</string>
+    <string name="watch_now">দেখুন</string>
+    <string name="my_list">আমার তালিকা</string>
+    <string name="in_my_list">তালিকায় আছে</string>
+    <string name="notify_me">রিমাইন্ডার</string>
+    <string name="reminded">রিমাইন্ডার সেট</string>
+    <string name="share">শেয়ার</string>
+    <string name="retry">আবার চেষ্টা করুন</string>
+    <string name="source_all">সব</string>
+    <string name="source_s1">সার্ভার ১</string>
+    <string name="source_s2">সার্ভার ২</string>
+
+    <!-- Explore -->
+    <string name="explore_recent_searches">সাম্প্রতিক সার্চ</string>
+    <string name="explore_hot_searches">ট্রেন্ডিং সার্চ</string>
+    <string name="explore_top_charts">টপ চার্ট</string>
+    <string name="explore_filters">ফিল্টার</string>
+    <string name="explore_load_more">আরও লোড করুন</string>
+    <string name="explore_no_results">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="explore_no_results_sub">অন্য নাম দিয়ে খুঁজুন অথবা ফিল্টার বদলান।</string>
+
+    <!-- Shorts -->
+    <string name="shorts_latest">নতুন</string>
+    <string name="shorts_hottest">হটেস্ট</string>
+    <string name="shorts_all">সব</string>
+    <string name="shorts_popular">জনপ্রিয় শর্টস</string>
+    <string name="shorts_watch_full">পুরোটা দেখুন</string>
+    <string name="shorts_empty_title">কোনো শর্টস পাওয়া যায়নি</string>
+    <string name="shorts_empty_sub">ভার্টিক্যাল ট্রেইলার ও শর্ট ড্রামা এখানে দেখা যাবে।</string>
+
+    <!-- Downloads / Offline Vault -->
+    <string name="vault_title">অফলাইন ভল্ট</string>
+    <string name="vault_free_storage">ডিভাইসে %1$s খালি আছে</string>
+    <string name="vault_clear_all">সব মুছুন</string>
+    <string name="vault_browse">ব্রাউজ</string>
+    <string name="vault_filter_all">সব (%1$d)</string>
+    <string name="vault_filter_ready">প্রস্তুত (%1$d)</string>
+    <string name="vault_filter_active">চলমান (%1$d)</string>
+    <string name="vault_empty_title">আপনার অফলাইন ভল্ট খালি</string>
+    <string name="vault_empty_sub">ইন্টারনেট ছাড়াই যেকোনো সময় দেখতে HD মুভি ও এপিসোড সেভ করুন।</string>
+    <string name="vault_discover_cta">মুভি ও সিরিজ খুঁজুন</string>
+    <string name="vault_recommended">আপনার জন্য সাজানো</string>
+
+    <!-- Profile / Library -->
+    <string name="library_header_title">MovieBox লাইব্রেরি</string>
+    <string name="library_local_badge">ডিভাইসে সংরক্ষিত • দ্রুত অ্যাক্সেস</string>
+    <string name="me_watched">দেখা হয়েছে</string>
+    <string name="me_watch_history">ওয়াচ হিস্ট্রি</string>
+    <string name="me_reminders">রিলিজ রিমাইন্ডার</string>
+    <string name="me_offline_downloads">অফলাইন ডাউনলোড</string>
+    <string name="me_settings">সেটিংস ও প্লেব্যাক</string>
+    <string name="me_safe_mode">ফ্যামিলি-সেফ মোড</string>
+    <string name="me_share_app">%1$s শেয়ার করুন</string>
+
+    <!-- Detail & Player -->
+    <string name="detail_episodes">এপিসোডসমূহ</string>
+    <string name="detail_related">অনুরূপ আরও</string>
+    <string name="detail_comments">মন্তব্য</string>
+    <string name="detail_download">ডাউনলোড</string>
+    <string name="detail_quality">কোয়ালিটি</string>
+    <string name="detail_audio">অডিও</string>
+    <string name="detail_subtitles">সাবটাইটেল</string>
+
+    <!-- Remote & Owner -->
+    <string name="api_key_missing_title">কানেকশন সমস্যা</string>
+    <string name="api_key_missing_body">এই মুহূর্তে সার্ভারে কানেক্ট করা যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।</string>
+    <string name="update_now">আপডেট করুন</string>
+    <string name="update_later">পরে</string>
+    <string name="maintenance_check_again">আবার চেক করুন</string>
+    <string name="maintenance_watch_offline">অফলাইন ডাউনলোড দেখুন</string>
+    <string name="secret_control_title">কুইক কন্ট্রোল</string>
+    <string name="secret_control_subtitle">ওনার টুলস ও রিমোট কনফিগ</string>
+    <string name="sync_remote_config">কনফিগ সিঙ্ক</string>
+    <string name="ping_engine">ইঞ্জিন টেস্ট</string>
+    <string name="check_for_updates">আপডেট চেক করুন</string>
+    <string name="checking_updates">চেক করা হচ্ছে…</string>
+    <string name="update_badge_new">নতুন</string>
+</resources>
